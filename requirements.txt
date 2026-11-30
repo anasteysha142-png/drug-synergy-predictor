@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+gradio
+rdkit
+scikit-learn
+joblib
+pandas
+numpy
+matplotlib
+pillow
