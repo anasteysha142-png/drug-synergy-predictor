@@ -201,7 +201,7 @@ def resolve(name, custom, side):
 
 
 def category(v):
-    return '🟢 Synergy' if v > 10 else '🔴 Antagonism' if v < -10 else '🟡 Additivity'
+    return 'Synergy' if v > 10 else 'Antagonism' if v < -10 else 'Additivity'
 
 
 def predict_synergy(nameA, smiA, nameB, smiB, cell):
@@ -250,9 +250,9 @@ choices = [NEW] + sorted(name2smi)
 examples = [[sA, '', sB, '', sC], [aA, '', aB, '', aC], [sA, '', NEW, TAMOXIFEN, sC]]
 
 INTRO = """
-# 💊 Anticancer Drug Synergy Predictor
-An intelligent screening tool that predicts the **synergy of a pair of therapeutic compounds** in a specific cancer
-cell line from their chemical structure and physicochemical properties alone. The model is a neural network (MLP)
+# Anticancer Drug Synergy Predictor
+An intelligent screening tool that predicts the synergy of a pair of therapeutic compounds in a specific cancer
+cell line from their chemical structure and physicochemical properties alone. The model is a neural network MLP
 trained on the OncoPolyPharmacology dataset. It is intended for preliminary selection of drug combinations
 and does not replace experimental validation.
 
@@ -263,9 +263,9 @@ and does not replace experimental validation.
 
 | Loewe score | Interpretation |
 |---|---|
-| **> 10** | 🟢 Synergy |
-| **-10 to 10** | 🟡 Additivity |
-| **< -10** | 🔴 Antagonism |
+| **> 10** | Synergy |
+| **-10 to 10** | Additivity |
+| **< -10** | Antagonism |
 """
 
 with gr.Blocks(theme=gr.themes.Soft(), title="Anticancer Drug Synergy Predictor") as demo:
@@ -279,7 +279,7 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Anticancer Drug Synergy Predictor"
             tB = gr.Textbox(label="…or Custom SMILES (Drug B)", placeholder="e.g. CC(=O)O")
         with gr.Column():
             cell = gr.Dropdown(aux['cell_lines'], value=aux['cell_lines'][0], label="Cell Line")
-            btn = gr.Button("🔬 Predict Synergy", variant="primary")
+            btn = gr.Button("Predict Synergy", variant="primary")
 
     with gr.Tabs():
         with gr.Tab("1 · Prediction & Explanation"):
